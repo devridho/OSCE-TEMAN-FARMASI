@@ -1,0 +1,10 @@
+{
+  "number":6,"code":"SCN-06-INHALER","title":"EDUKASI INHALER ASMA","accent":"8ebfc7",
+  "types":["DEMO_KOCOK_HIRUP","TAHAN_NAPAS","EVALUASI_TEKNIK","EDUKASI_KUMUR"],
+  "names":["1 DEMONSTRASI","2 TAHAN NAPAS","3 EVALUASI","4 EDUKASI"],
+  "props":[
+    {"kind":"inhaler","label":"1 / 2 MDI DEMO","position":[-2.4,1,0],"actions":[0,1],"color":"d68f57"},
+    {"kind":"document","label":"3 CHECKLIST","position":[0,0.6,-0.5],"actions":[2],"hitbox":[1.6,0.5,1.4],"color":"96bfc7"},
+    {"kind":"inhaler","label":"4 INHALER OBAT","position":[2.3,1,0.7],"actions":[3],"color":"5b8cc6"}
+  ]
+}

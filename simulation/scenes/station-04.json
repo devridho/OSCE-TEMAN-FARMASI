@@ -1,0 +1,10 @@
+{
+  "number":4,"code":"SCN-04-SWAMEDIKASI","title":"LAYANAN SWAMEDIKASI","accent":"c6af8f",
+  "types":["GALI_WWHAM","CEK_TANDA_BAHAYA","PILIH_OTC","EDUKASI_GAYA_HIDUP"],
+  "names":["1 WWHAM","2 TANDA BAHAYA","3 PILIH OTC","4 EDUKASI"],
+  "props":[
+    {"kind":"patient","label":"1 / 2 PASIEN","position":[-3.4,0.1,-2.3],"actions":[0,1],"hitbox":[1.2,2.5,1.2],"color":"ad7a9c"},
+    {"kind":"shelf","label":"3 RAK OBAT BEBAS","position":[0,1.15,-0.7],"actions":[2],"hitbox":[1.9,1.7,1.1],"color":"b19a7c"},
+    {"kind":"leaflet","label":"4 BROSUR","position":[2.3,0.6,0.9],"actions":[3],"hitbox":[1.6,0.5,1.4],"color":"ecc49a"}
+  ]
+}

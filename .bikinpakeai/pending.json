@@ -1,0 +1,1338 @@
+{
+  "repo": "PROJECT OSCE DEVANA",
+  "generatedForCommit": null,
+  "files": [
+    {
+      "path": ".bikinpakeaiignore",
+      "reason": "needs_summary",
+      "language": null,
+      "size": 329
+    },
+    {
+      "path": ".claude/skills/bikinpakeai/SKILL.md",
+      "reason": "needs_summary",
+      "language": "markdown",
+      "size": 28697
+    },
+    {
+      "path": ".claude/skills/ngodingpakeai/SKILL.md",
+      "reason": "needs_summary",
+      "language": "markdown",
+      "size": 19096
+    },
+    {
+      "path": ".codex/skills/bikinpakeai/SKILL.md",
+      "reason": "needs_summary",
+      "language": "markdown",
+      "size": 28697
+    },
+    {
+      "path": ".codex/skills/ngodingpakeai/SKILL.md",
+      "reason": "needs_summary",
+      "language": "markdown",
+      "size": 19096
+    },
+    {
+      "path": ".gitignore",
+      "reason": "needs_summary",
+      "language": null,
+      "size": 121
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "needs_summary",
+      "language": "markdown",
+      "size": 28455
+    },
+    {
+      "path": "backend/package-lock.json",
+      "reason": "needs_summary",
+      "language": "json",
+      "size": 72253
+    },
+    {
+      "path": "backend/package.json",
+      "reason": "needs_summary",
+      "language": "json",
+      "size": 1098
+    },
+    {
+      "path": "backend/prisma/migrations/20261202000100_init_osce_schema/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 10511
+    },
+    {
+      "path": "backend/prisma/migrations/20261202000200_rotation_tracking_fields/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 253
+    },
+    {
+      "path": "backend/prisma/migrations/20261202000300_supervisor_incident_indexes/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 188
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000100_exam_station_admin_indexes/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 277
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000200_session_lifecycle_fields/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 1214
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000300_session_participant_registration/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 585
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000400_session_supervisor_assignment/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 1001
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000500_result_grading_fields/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 762
+    },
+    {
+      "path": "backend/prisma/migrations/20261203000600_user_security_audit_fields/migration.sql",
+      "reason": "needs_summary",
+      "language": "sql",
+      "size": 1351
+    },
+    {
+      "path": "backend/prisma/migrations/migration_lock.toml",
+      "reason": "needs_summary",
+      "language": "toml",
+      "size": 128
+    },
+    {
+      "path": "backend/prisma/schema.prisma",
+      "reason": "needs_summary",
+      "language": "prisma",
+      "size": 11801
+    },
+    {
+      "path": "backend/prisma/seed.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6578
+    },
+    {
+      "path": "backend/prisma/seedAccounts.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3437
+    },
+    {
+      "path": "backend/scripts/local.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3038
+    },
+    {
+      "path": "backend/src/app.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2060
+    },
+    {
+      "path": "backend/src/config/database.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 464
+    },
+    {
+      "path": "backend/src/config/env.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 517
+    },
+    {
+      "path": "backend/src/controllers/adminController.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9726
+    },
+    {
+      "path": "backend/src/controllers/authController.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 886
+    },
+    {
+      "path": "backend/src/controllers/participantController.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2918
+    },
+    {
+      "path": "backend/src/controllers/simulationController.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 337
+    },
+    {
+      "path": "backend/src/controllers/supervisorController.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1968
+    },
+    {
+      "path": "backend/src/data/defaultStationScenarios.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 24015
+    },
+    {
+      "path": "backend/src/index.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1071
+    },
+    {
+      "path": "backend/src/jobs/examScheduler.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 15923
+    },
+    {
+      "path": "backend/src/middleware/authenticate.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5936
+    },
+    {
+      "path": "backend/src/middleware/errorHandler.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 736
+    },
+    {
+      "path": "backend/src/middleware/rateLimit.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1044
+    },
+    {
+      "path": "backend/src/realtime/rooms.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 468
+    },
+    {
+      "path": "backend/src/realtime/socketServer.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8161
+    },
+    {
+      "path": "backend/src/routes/adminRoutes.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3239
+    },
+    {
+      "path": "backend/src/routes/authRoutes.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 453
+    },
+    {
+      "path": "backend/src/routes/participantRoutes.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1133
+    },
+    {
+      "path": "backend/src/routes/simulationRoutes.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 359
+    },
+    {
+      "path": "backend/src/routes/supervisorRoutes.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 732
+    },
+    {
+      "path": "backend/src/services/actionService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8738
+    },
+    {
+      "path": "backend/src/services/adminSessionService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7108
+    },
+    {
+      "path": "backend/src/services/adminUserService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 10168
+    },
+    {
+      "path": "backend/src/services/auditLogQueryService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4578
+    },
+    {
+      "path": "backend/src/services/auditService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4801
+    },
+    {
+      "path": "backend/src/services/authService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7712
+    },
+    {
+      "path": "backend/src/services/examReadinessService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3401
+    },
+    {
+      "path": "backend/src/services/examService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7240
+    },
+    {
+      "path": "backend/src/services/incidentService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6725
+    },
+    {
+      "path": "backend/src/services/participantSessionService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 14118
+    },
+    {
+      "path": "backend/src/services/resultExportService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4729
+    },
+    {
+      "path": "backend/src/services/resultService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5435
+    },
+    {
+      "path": "backend/src/services/rotationPlanService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1664
+    },
+    {
+      "path": "backend/src/services/sessionLifecycleService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7622
+    },
+    {
+      "path": "backend/src/services/sessionParticipantService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9392
+    },
+    {
+      "path": "backend/src/services/sessionResultService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8284
+    },
+    {
+      "path": "backend/src/services/sessionStationBoardService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6189
+    },
+    {
+      "path": "backend/src/services/sessionSupervisorService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8494
+    },
+    {
+      "path": "backend/src/services/simulationScenarioService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6229
+    },
+    {
+      "path": "backend/src/services/stationLockService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1969
+    },
+    {
+      "path": "backend/src/services/stationService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 11741
+    },
+    {
+      "path": "backend/src/services/stationStartService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6196
+    },
+    {
+      "path": "backend/src/services/stationStatisticsService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3816
+    },
+    {
+      "path": "backend/src/services/supervisorMonitorService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7718
+    },
+    {
+      "path": "backend/src/services/timerService.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5722
+    },
+    {
+      "path": "backend/src/utils/httpError.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 389
+    },
+    {
+      "path": "backend/src/utils/requestContext.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 876
+    },
+    {
+      "path": "backend/src/validators/actionValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1695
+    },
+    {
+      "path": "backend/src/validators/auditValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3105
+    },
+    {
+      "path": "backend/src/validators/authValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1229
+    },
+    {
+      "path": "backend/src/validators/examValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3337
+    },
+    {
+      "path": "backend/src/validators/incidentValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 639
+    },
+    {
+      "path": "backend/src/validators/participantValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2552
+    },
+    {
+      "path": "backend/src/validators/resultValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2055
+    },
+    {
+      "path": "backend/src/validators/sessionValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4244
+    },
+    {
+      "path": "backend/src/validators/stationValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3361
+    },
+    {
+      "path": "backend/src/validators/supervisorValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1288
+    },
+    {
+      "path": "backend/src/validators/userValidator.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6415
+    },
+    {
+      "path": "backend/tests/actionService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6412
+    },
+    {
+      "path": "backend/tests/adminSessionService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6928
+    },
+    {
+      "path": "backend/tests/adminUserService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 12597
+    },
+    {
+      "path": "backend/tests/auditLogQueryService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5324
+    },
+    {
+      "path": "backend/tests/auditService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3215
+    },
+    {
+      "path": "backend/tests/authLogout.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5395
+    },
+    {
+      "path": "backend/tests/authMiddleware.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6372
+    },
+    {
+      "path": "backend/tests/authService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7459
+    },
+    {
+      "path": "backend/tests/examReadinessService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5118
+    },
+    {
+      "path": "backend/tests/examService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5897
+    },
+    {
+      "path": "backend/tests/fixtures/sessionResultsFixture.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1896
+    },
+    {
+      "path": "backend/tests/godot.browser.cjs",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6576
+    },
+    {
+      "path": "backend/tests/godot.setup.cjs",
+      "reason": "changed",
+      "language": "javascript",
+      "size": 3488
+    },
+    {
+      "path": "backend/tests/godot.station.cjs",
+      "reason": "new",
+      "language": "javascript",
+      "size": 9355
+    },
+    {
+      "path": "backend/tests/incidentService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5370
+    },
+    {
+      "path": "backend/tests/live.integration.mjs",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9534
+    },
+    {
+      "path": "backend/tests/live.rotation.mjs",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4577
+    },
+    {
+      "path": "backend/tests/participantSessionService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9090
+    },
+    {
+      "path": "backend/tests/realtimeScheduler.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9268
+    },
+    {
+      "path": "backend/tests/resultExportService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3492
+    },
+    {
+      "path": "backend/tests/resultService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7125
+    },
+    {
+      "path": "backend/tests/rotationPlanService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1987
+    },
+    {
+      "path": "backend/tests/seedAccounts.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2527
+    },
+    {
+      "path": "backend/tests/sessionLifecycleService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7608
+    },
+    {
+      "path": "backend/tests/sessionParticipantService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7622
+    },
+    {
+      "path": "backend/tests/sessionResultService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4314
+    },
+    {
+      "path": "backend/tests/sessionStationBoardService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4038
+    },
+    {
+      "path": "backend/tests/sessionSupervisorService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6162
+    },
+    {
+      "path": "backend/tests/simulationScenarioService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3989
+    },
+    {
+      "path": "backend/tests/socketEmitter.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2603
+    },
+    {
+      "path": "backend/tests/stationLockService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2204
+    },
+    {
+      "path": "backend/tests/stationService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 10011
+    },
+    {
+      "path": "backend/tests/stationStartService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3876
+    },
+    {
+      "path": "backend/tests/stationStatisticsService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2686
+    },
+    {
+      "path": "backend/tests/supervisorMonitorService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3198
+    },
+    {
+      "path": "backend/tests/timerService.test.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3605
+    },
+    {
+      "path": "frontend/index.html",
+      "reason": "needs_summary",
+      "language": "html",
+      "size": 641
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "reason": "needs_summary",
+      "language": "json",
+      "size": 65383
+    },
+    {
+      "path": "frontend/package.json",
+      "reason": "needs_summary",
+      "language": "json",
+      "size": 451
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 233
+    },
+    {
+      "path": "frontend/src/components/admin/ExamFormModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 11540
+    },
+    {
+      "path": "frontend/src/components/admin/ExamReadinessChecklist.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3598
+    },
+    {
+      "path": "frontend/src/components/admin/ParticipantResultRecap.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 11845
+    },
+    {
+      "path": "frontend/src/components/admin/ResultExportActions.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2914
+    },
+    {
+      "path": "frontend/src/components/admin/ScenarioAssignmentModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 10725
+    },
+    {
+      "path": "frontend/src/components/admin/SessionFormModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 14124
+    },
+    {
+      "path": "frontend/src/components/admin/SessionParticipantPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 14035
+    },
+    {
+      "path": "frontend/src/components/admin/SessionStationBoard.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7687
+    },
+    {
+      "path": "frontend/src/components/admin/SessionStatusControls.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4834
+    },
+    {
+      "path": "frontend/src/components/admin/SessionSupervisorPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 11180
+    },
+    {
+      "path": "frontend/src/components/admin/StationGradingModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7775
+    },
+    {
+      "path": "frontend/src/components/admin/StationIdentityModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8550
+    },
+    {
+      "path": "frontend/src/components/admin/StationResultSummary.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4801
+    },
+    {
+      "path": "frontend/src/components/admin/UserFormModal.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 15293
+    },
+    {
+      "path": "frontend/src/components/common/LogoutButton.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3035
+    },
+    {
+      "path": "frontend/src/components/common/RoleNavMenu.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2296
+    },
+    {
+      "path": "frontend/src/components/common/RoleTopBar.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1824
+    },
+    {
+      "path": "frontend/src/components/common/ServerCountdownTimer.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3581
+    },
+    {
+      "path": "frontend/src/components/pengawas/IncidentHistoryPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5535
+    },
+    {
+      "path": "frontend/src/components/pengawas/IncidentModalForm.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6195
+    },
+    {
+      "path": "frontend/src/components/pengawas/MonitorSummaryAndFilters.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3157
+    },
+    {
+      "path": "frontend/src/components/peserta/ActionFeedbackHistoryPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 6348
+    },
+    {
+      "path": "frontend/src/components/peserta/ActiveStationCard.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4393
+    },
+    {
+      "path": "frontend/src/components/peserta/EnterStationButton.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2914
+    },
+    {
+      "path": "frontend/src/components/peserta/ExamRotationTimerWidget.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3082
+    },
+    {
+      "path": "frontend/src/components/peserta/GodotScenarioLoader.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7814
+    },
+    {
+      "path": "frontend/src/components/peserta/GodotStation.jsx",
+      "reason": "changed",
+      "language": "javascript",
+      "size": 2750
+    },
+    {
+      "path": "frontend/src/components/peserta/InteractiveActionQueuePanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5295
+    },
+    {
+      "path": "frontend/src/components/peserta/ParticipantTopNav.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2835
+    },
+    {
+      "path": "frontend/src/components/peserta/SessionWaitingPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4784
+    },
+    {
+      "path": "frontend/src/components/peserta/StationConnectionBanner.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2477
+    },
+    {
+      "path": "frontend/src/components/peserta/StationLockedState.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3239
+    },
+    {
+      "path": "frontend/src/components/peserta/StationTimerPanel.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3675
+    },
+    {
+      "path": "frontend/src/components/peserta/StationTransitionBanner.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1618
+    },
+    {
+      "path": "frontend/src/components/peserta/UnregisteredParticipantNotice.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3749
+    },
+    {
+      "path": "frontend/src/features/admin/mockAdminExams.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 22969
+    },
+    {
+      "path": "frontend/src/features/admin/mockAdminResults.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 12972
+    },
+    {
+      "path": "frontend/src/features/admin/mockAdminSessions.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 26714
+    },
+    {
+      "path": "frontend/src/features/admin/mockAdminUsers.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 14779
+    },
+    {
+      "path": "frontend/src/features/admin/mockAuditLogs.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 16397
+    },
+    {
+      "path": "frontend/src/features/auth/auth.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1631
+    },
+    {
+      "path": "frontend/src/features/auth/mockAuth.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8243
+    },
+    {
+      "path": "frontend/src/features/auth/mockRoleDashboards.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5571
+    },
+    {
+      "path": "frontend/src/features/auth/roleMenu.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2479
+    },
+    {
+      "path": "frontend/src/features/auth/useRoleUser.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 677
+    },
+    {
+      "path": "frontend/src/features/pengawas/mockSupervisorMonitor.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7367
+    },
+    {
+      "path": "frontend/src/features/peserta/godotScenes.json",
+      "reason": "new",
+      "language": "json",
+      "size": 1330
+    },
+    {
+      "path": "frontend/src/features/peserta/mockActionQueue.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2081
+    },
+    {
+      "path": "frontend/src/features/peserta/mockParticipantSession.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 10528
+    },
+    {
+      "path": "frontend/src/features/peserta/mockStationScenarios.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7809
+    },
+    {
+      "path": "frontend/src/features/peserta/stationRotation.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 4051
+    },
+    {
+      "path": "frontend/src/hooks/useAttemptTimePolling.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3639
+    },
+    {
+      "path": "frontend/src/hooks/useLive.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3308
+    },
+    {
+      "path": "frontend/src/hooks/useMockSupervisorStream.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 3679
+    },
+    {
+      "path": "frontend/src/hooks/useServerCountdown.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 2111
+    },
+    {
+      "path": "frontend/src/lib/api.js",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1731
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 276
+    },
+    {
+      "path": "frontend/src/pages/admin/DashboardAdminPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 8375
+    },
+    {
+      "path": "frontend/src/pages/admin/KelolaAkunPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 16988
+    },
+    {
+      "path": "frontend/src/pages/admin/KelolaSesiPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 25008
+    },
+    {
+      "path": "frontend/src/pages/admin/KelolaUjianPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 27101
+    },
+    {
+      "path": "frontend/src/pages/admin/LogAuditPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 26490
+    },
+    {
+      "path": "frontend/src/pages/admin/RekapHasilPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 18024
+    },
+    {
+      "path": "frontend/src/pages/auth/AksesDitolakPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1283
+    },
+    {
+      "path": "frontend/src/pages/auth/MasukPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 9565
+    },
+    {
+      "path": "frontend/src/pages/live/AdminPages.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 21832
+    },
+    {
+      "path": "frontend/src/pages/live/ExamPages.jsx",
+      "reason": "changed",
+      "language": "javascript",
+      "size": 11266
+    },
+    {
+      "path": "frontend/src/pages/live/LiveShell.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 805
+    },
+    {
+      "path": "frontend/src/pages/live/shared.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 5073
+    },
+    {
+      "path": "frontend/src/pages/pengawas/DashboardPengawasPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7831
+    },
+    {
+      "path": "frontend/src/pages/pengawas/PapanPantauPengawasPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 19926
+    },
+    {
+      "path": "frontend/src/pages/peserta/DashboardPesertaPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 27623
+    },
+    {
+      "path": "frontend/src/pages/peserta/StationPesertaPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 22500
+    },
+    {
+      "path": "frontend/src/pages/peserta/UjianSelesaiPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 7019
+    },
+    {
+      "path": "frontend/src/pages/peserta/UjianStationPage.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 25205
+    },
+    {
+      "path": "frontend/src/routes/AppRoutes.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1865
+    },
+    {
+      "path": "frontend/src/routes/RequireRole.jsx",
+      "reason": "needs_summary",
+      "language": "javascript",
+      "size": 1349
+    },
+    {
+      "path": "frontend/src/styles/dashboard.css",
+      "reason": "needs_summary",
+      "language": "css",
+      "size": 72124
+    },
+    {
+      "path": "frontend/src/styles/live.css",
+      "reason": "needs_summary",
+      "language": "css",
+      "size": 2389
+    },
+    {
+      "path": "frontend/src/styles/tokens.css",
+      "reason": "needs_summary",
+      "language": "css",
+      "size": 2142
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "reason": "changed",
+      "language": "javascript",
+      "size": 508
+    },
+    {
+      "path": "README.md",
+      "reason": "changed",
+      "language": "markdown",
+      "size": 8911
+    },
+    {
+      "path": "simulation/bridge.js",
+      "reason": "changed",
+      "language": "javascript",
+      "size": 1410
+    },
+    {
+      "path": "simulation/build.ps1",
+      "reason": "changed",
+      "language": null,
+      "size": 1233
+    },
+    {
+      "path": "simulation/export_presets.cfg",
+      "reason": "changed",
+      "language": null,
+      "size": 745
+    },
+    {
+      "path": "simulation/project.godot",
+      "reason": "needs_summary",
+      "language": null,
+      "size": 455
+    },
+    {
+      "path": "simulation/props.gd",
+      "reason": "new",
+      "language": null,
+      "size": 6349
+    },
+    {
+      "path": "simulation/publish.mjs",
+      "reason": "new",
+      "language": "javascript",
+      "size": 2326
+    },
+    {
+      "path": "simulation/scenes/station-01.json",
+      "reason": "new",
+      "language": "json",
+      "size": 221
+    },
+    {
+      "path": "simulation/scenes/station-02.json",
+      "reason": "new",
+      "language": "json",
+      "size": 491
+    },
+    {
+      "path": "simulation/scenes/station-03.json",
+      "reason": "new",
+      "language": "json",
+      "size": 635
+    },
+    {
+      "path": "simulation/scenes/station-04.json",
+      "reason": "new",
+      "language": "json",
+      "size": 633
+    },
+    {
+      "path": "simulation/scenes/station-05.json",
+      "reason": "new",
+      "language": "json",
+      "size": 600
+    },
+    {
+      "path": "simulation/scenes/station-06.json",
+      "reason": "new",
+      "language": "json",
+      "size": 588
+    },
+    {
+      "path": "simulation/scenes/station-07.json",
+      "reason": "new",
+      "language": "json",
+      "size": 599
+    },
+    {
+      "path": "simulation/scenes/station-08.json",
+      "reason": "new",
+      "language": "json",
+      "size": 657
+    },
+    {
+      "path": "simulation/scenes/station-09.json",
+      "reason": "new",
+      "language": "json",
+      "size": 661
+    },
+    {
+      "path": "simulation/scenes/station-10.json",
+      "reason": "new",
+      "language": "json",
+      "size": 638
+    },
+    {
+      "path": "simulation/station.gd",
+      "reason": "changed",
+      "language": null,
+      "size": 13988
+    },
+    {
+      "path": "simulation/station.tscn",
+      "reason": "needs_summary",
+      "language": null,
+      "size": 163
+    }
+  ]
+}

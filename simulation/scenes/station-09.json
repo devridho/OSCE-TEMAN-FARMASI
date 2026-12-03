@@ -1,0 +1,10 @@
+{
+  "number":9,"code":"SCN-09-NARKOTIKA","title":"PENGELOLAAN OBAT KHUSUS","accent":"aaa99d",
+  "types":["VERIFIKASI_RESEP","AMBIL_LEMARI_KHUSUS","UPDATE_KARTU_STOK","SIAPKAN_SIPNAP"],
+  "names":["1 RESEP ASLI","2 LEMARI","3 KARTU STOK","4 SIPNAP"],
+  "props":[
+    {"kind":"document","label":"1 RESEP ASLI","position":[-2.4,0.6,0],"actions":[0],"hitbox":[1.6,0.5,1.4],"color":"d1c7b0"},
+    {"kind":"cabinet","label":"2 LEMARI DUA KUNCI","position":[4.3,0.65,-2.7],"actions":[1],"hitbox":[2,3.5,1.3],"color":"617b8b"},
+    {"kind":"document","label":"3 / 4 STOK & SIPNAP","position":[1.5,0.6,0.6],"actions":[2,3],"hitbox":[1.6,0.5,1.4],"color":"b3c795"}
+  ]
+}

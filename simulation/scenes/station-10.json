@@ -1,0 +1,10 @@
+{
+  "number":10,"code":"SCN-10-MESO","title":"PELAPORAN MESO","accent":"b6a6c3",
+  "types":["GALI_KRONOLOGI","NILAI_NARANJO","SARAN_HENTIKAN","ISI_FORM_MESO"],
+  "names":["1 KRONOLOGI","2 NARANJO","3 RUJUK","4 FORM MESO"],
+  "props":[
+    {"kind":"patient","label":"1 / 3 PASIEN","position":[-3.4,0.1,-2.3],"actions":[0,2],"hitbox":[1.2,2.5,1.2],"color":"aa87b2"},
+    {"kind":"document","label":"2 ALGORITMA NARANJO","position":[0,0.6,-0.7],"actions":[1],"hitbox":[1.6,0.5,1.4],"color":"a8bfcc"},
+    {"kind":"yellow_form","label":"4 FORMULIR KUNING","position":[2.3,0.6,0.8],"actions":[3],"hitbox":[1.6,0.5,1.4],"color":"d9aa49"}
+  ]
+}

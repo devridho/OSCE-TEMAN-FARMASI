@@ -1,0 +1,52 @@
+{
+  "SCN-01-SKRINING": {
+    "number": 1,
+    "title": "SKRINING RESEP",
+    "url": "/godot-exports/station-01/index.html"
+  },
+  "SCN-02-PULVERES": {
+    "number": 2,
+    "title": "PERACIKAN PULVERES",
+    "url": "/godot-exports/station-02/index.html"
+  },
+  "SCN-03-KONSELING-HT": {
+    "number": 3,
+    "title": "KONSELING HIPERTENSI",
+    "url": "/godot-exports/station-03/index.html"
+  },
+  "SCN-04-SWAMEDIKASI": {
+    "number": 4,
+    "title": "LAYANAN SWAMEDIKASI",
+    "url": "/godot-exports/station-04/index.html"
+  },
+  "SCN-05-ANTIBIOTIK": {
+    "number": 5,
+    "title": "PENYERAHAN ANTIBIOTIK",
+    "url": "/godot-exports/station-05/index.html"
+  },
+  "SCN-06-INHALER": {
+    "number": 6,
+    "title": "EDUKASI INHALER ASMA",
+    "url": "/godot-exports/station-06/index.html"
+  },
+  "SCN-07-COLDCHAIN": {
+    "number": 7,
+    "title": "PENYIMPANAN RANTAI DINGIN",
+    "url": "/godot-exports/station-07/index.html"
+  },
+  "SCN-08-DIABETES": {
+    "number": 8,
+    "title": "PEMANTAUAN TERAPI DIABETES",
+    "url": "/godot-exports/station-08/index.html"
+  },
+  "SCN-09-NARKOTIKA": {
+    "number": 9,
+    "title": "PENGELOLAAN OBAT KHUSUS",
+    "url": "/godot-exports/station-09/index.html"
+  },
+  "SCN-10-MESO": {
+    "number": 10,
+    "title": "PELAPORAN MESO",
+    "url": "/godot-exports/station-10/index.html"
+  }
+}

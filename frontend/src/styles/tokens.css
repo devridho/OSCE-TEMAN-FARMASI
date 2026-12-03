@@ -1,0 +1,114 @@
+:root {
+  /* Core clinical apothecary palette: 2 cores (teal + slate) + 1 warm amber accent */
+  --bg-page: #f5f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f0;
+  --bg-muted: #e2eae7;
+
+  --ink-primary: #142220;
+  --ink-secondary: #435654;
+  --ink-muted: #5d706d;
+
+  --brand-primary: #0d5c54;
+  --brand-primary-hover: #094741;
+  --brand-primary-soft: #e4f2ef;
+  --brand-primary-border: #9bd0c7;
+
+  --accent-amber: #b45309;
+  --accent-amber-bg: #fef3c7;
+  --accent-amber-border: #f59e0b;
+
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fee2e2;
+  --status-danger-border: #fca5a5;
+
+  --status-done: #1f5c3a;
+  --status-done-bg: #e7f6ec;
+  --status-done-border: #a7dbba;
+
+  --border-subtle: #d5dfdc;
+  --border-strong: #b4c4bf;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgba(20, 34, 32, 0.05), 0 6px 18px rgba(20, 34, 32, 0.04);
+  --shadow-focus: 0 0 0 3px rgba(13, 92, 84, 0.28);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+a[href],
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-focus);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

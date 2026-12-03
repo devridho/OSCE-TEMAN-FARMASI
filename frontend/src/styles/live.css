@@ -1,0 +1,135 @@
+.live-main {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 48px;
+}
+.live-main h1 {
+  margin: 12px 0;
+}
+.live-main label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  max-width: 640px;
+}
+.live-main input,
+.live-main select,
+.live-main textarea {
+  padding: 11px 12px;
+  border: 1px solid #a9c5c2;
+  border-radius: 8px;
+  background: white;
+  color: #18332f;
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.live-main textarea {
+  min-height: 88px;
+}
+.live-card {
+  background: white;
+  border: 1px solid #d3e1df;
+  border-radius: 14px;
+  padding: 24px;
+}
+.live-card h2,
+.live-card h3 {
+  margin-top: 0;
+}
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.live-form {
+  display: grid;
+  gap: 16px;
+}
+.live-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.live-table {
+  overflow: auto;
+  background: white;
+  border: 1px solid #d3e1df;
+  border-radius: 12px;
+}
+.live-table table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.live-table th,
+.live-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e4eceb;
+  vertical-align: top;
+}
+.live-table th {
+  background: #edf5f3;
+  font-size: 0.85rem;
+}
+.live-table pre {
+  white-space: pre-wrap;
+  max-width: 500px;
+  overflow-wrap: anywhere;
+}
+.live-table p {
+  padding: 16px;
+}
+.live-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #086b5f;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.live-timer {
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  color: #095f54;
+}
+.live-error {
+  color: #9b1c20;
+  background: #fff0ef;
+  padding: 12px;
+  border-radius: 8px;
+}
+.live-warning {
+  background: #fff5df;
+  color: #705114;
+  padding: 14px;
+  border-radius: 8px;
+}
+.live-main button {
+  cursor: pointer;
+}
+.live-main button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.live-main :focus-visible {
+  outline: 3px solid #008675;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .live-card {
+    padding: 16px;
+  }
+  .live-table th,
+  .live-table td {
+    padding: 10px;
+  }
+}
+
+.godot-frame { display: block; width: 100%; aspect-ratio: 1100 / 720; border: 1px solid #c6dcd5; border-radius: 12px; background: #c3d9d5; margin-bottom: 12px; }
+.godot-station { margin-block: 24px; }

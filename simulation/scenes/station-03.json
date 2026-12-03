@@ -1,0 +1,10 @@
+{
+  "number":3,"code":"SCN-03-KONSELING-HT","title":"KONSELING HIPERTENSI","accent":"b2c89c",
+  "types":["GALIAN_THREE_PRIME","JELASKAN_ATURAN_PAKAI","EDUKASI_EFEK_SAMPING","VERIFIKASI_PAHAM"],
+  "names":["1 TANYAKAN","2 ATURAN PAKAI","3 EDUKASI","4 CEK PAHAM"],
+  "props":[
+    {"kind":"patient","label":"1 / 4 PASIEN","position":[-3.4,0.1,-2.3],"actions":[0,3],"hitbox":[1.2,2.5,1.2],"color":"6b94bb"},
+    {"kind":"medicine","label":"2 AMLODIPIN","position":[-0.5,0.9,0],"actions":[1],"color":"4e9e95"},
+    {"kind":"leaflet","label":"3 LEAFLET","position":[2.2,0.6,0.6],"actions":[2],"hitbox":[1.6,0.5,1.4],"color":"b9d8b1"}
+  ]
+}

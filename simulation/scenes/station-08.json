@@ -1,0 +1,10 @@
+{
+  "number":8,"code":"SCN-08-DIABETES","title":"PEMANTAUAN TERAPI DIABETES","accent":"b3b5d0",
+  "types":["TELAAH_LAB","IDENTIFIKASI_DRP","CEK_GLUKOSA","SUSUN_REKOMENDASI"],
+  "names":["1 TELAAH LAB","2 RISIKO DRP","3 GLUKOSA","4 REKOMENDASI"],
+  "props":[
+    {"kind":"document","label":"1 / 2 REKAM MEDIS","position":[-2.4,0.6,0],"actions":[0,1],"hitbox":[1.6,0.5,1.4],"color":"a6bdd3"},
+    {"kind":"glucose_meter","label":"3 GLUKOMETER","position":[0,0.72,-0.6],"actions":[2],"hitbox":[1.3,0.7,1.8],"color":"5f88ad"},
+    {"kind":"document","label":"4 FORMULIR PTO","position":[2.3,0.6,0.7],"actions":[3],"hitbox":[1.6,0.5,1.4],"color":"e8bc8f"}
+  ]
+}

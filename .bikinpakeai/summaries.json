@@ -1,0 +1,626 @@
+{
+  ".bikinpakeaiignore": {
+    "summary": "Mengecualikan data PostgreSQL, alat lokal, laporan QA, cache Godot, dan hasil ekspor biner dari sinkronisasi metadata proyek."
+  },
+  ".claude/skills/bikinpakeai/SKILL.md": {
+    "summary": "Skill BikinPakeAI untuk Claude: panduan CLI, pengambilan PRD/desain sebagai data, sinkronisasi ringkasan tanpa sumber mentah, serta checkpoint task."
+  },
+  ".claude/skills/ngodingpakeai/SKILL.md": {
+    "summary": "Skill Claude Code untuk NgodingPakeAI: panduan connect, sync metadata (sync --plan), penulisan summaries.json, sync akhir, dan loop task next/start/complete/fail dengan checkpoint per layer dan fase untuk workspace proyek OSCE Farma 3D."
+  },
+  ".codex/skills/bikinpakeai/SKILL.md": {
+    "summary": "Skill BikinPakeAI untuk Codex: alur CLI, koneksi workspace, PRD dan desain, ringkasan metadata serta pelaporan task dengan checkpoint."
+  },
+  ".codex/skills/ngodingpakeai/SKILL.md": {
+    "summary": "Salinan skill NgodingPakeAI untuk agen Codex: aturan sinkronisasi ringkasan kode, larangan membaca berkas .env, format summaries.json, dan alur pengerjaan task satu per satu lewat CLI ngodingpakeai."
+  },
+  ".gitignore": {
+    "summary": "Mengabaikan dependensi, build frontend, file lingkungan, data lokal, cache editor Godot, serta hasil ekspor WebAssembly yang dapat dibangun ulang."
+  },
+  "AGENTS.md": {
+    "summary": "Aturan agen BikinPakeAI untuk workspace proyek: penggunaan CLI, ringkasan metadata, keamanan data, loop task satu per satu dan checkpoint fase/layer."
+  },
+  "backend/package-lock.json": {
+    "summary": "Lockfile dependensi backend termasuk Express, Prisma, Socket.IO dan embedded-postgres 17 untuk reproduksibilitas lingkungan lokal."
+  },
+  "backend/package.json": {
+    "summary": "Manifest Express/Prisma/Socket.IO dengan skrip tes, migrasi, seed dan local untuk menyalakan PostgreSQL portabel serta API. embedded-postgres dipasang sebagai dependensi pengembangan."
+  },
+  "backend/prisma/migrations/20261202000100_init_osce_schema/migration.sql": {
+    "summary": "Migrasi awal PostgreSQL untuk enum dan tabel OSCE beserta relasi/index. Encoding UTF-8 tanpa BOM agar dapat dieksekusi Prisma migrate deploy pada database baru."
+  },
+  "backend/prisma/migrations/20261202000200_rotation_tracking_fields/migration.sql": {
+    "summary": "Migrasi kolom pelacakan rotasi station pada tabel Session, ExamParticipant, dan StationAttempt (durasi rotasi, posisi rotasi, waktu mulai/kunci) untuk rotasi siklik otomatis."
+  },
+  "backend/prisma/migrations/20261202000300_supervisor_incident_indexes/migration.sql": {
+    "summary": "Migrasi indeks tabel Incident (reportedBy+createdAt dan createdAt) untuk mempercepat riwayat insiden papan pantau pengawas."
+  },
+  "backend/prisma/migrations/20261203000100_exam_station_admin_indexes/migration.sql": {
+    "summary": "Migrasi indeks panel admin: Exam_nama, Exam createdBy+createdAt, dan Station skenarioPath+versiSkenario untuk pencarian ujian dan pustaka skenario."
+  },
+  "backend/prisma/migrations/20261203000200_session_lifecycle_fields/migration.sql": {
+    "summary": "Migrasi siklus hidup sesi: menambah nilai enum SessionStatus, kolom jadwal/pembuat pada Session, serta indeks mulaiAt+selesaiAt, createdBy, dan examId+nama."
+  },
+  "backend/prisma/migrations/20261203000300_session_participant_registration/migration.sql": {
+    "summary": "Migrasi pendaftaran peserta sesi: kolom tambahan ExamParticipant (nomor rotasi awal, pendaftar), indeks User nomorPeserta dan ExamParticipant sessionId+nomorRotasiAwal."
+  },
+  "backend/prisma/migrations/20261203000400_session_supervisor_assignment/migration.sql": {
+    "summary": "Migrasi penugasan pengawas: kolom kodePengawas pada User, kolom pencatat pada SupervisorAssignment, indeks unik penugasan per sesi, dan indeks assignedBy."
+  },
+  "backend/prisma/migrations/20261203000500_result_grading_fields/migration.sql": {
+    "summary": "Migrasi penilaian: ambang lulus pada Exam, kolom revisi/lulus/penilai pada Result, dan indeks Result_lulus untuk rekap hasil."
+  },
+  "backend/prisma/migrations/20261203000600_user_security_audit_fields/migration.sql": {
+    "summary": "Migrasi keamanan akun: kolom User failedLoginCount, lockedUntil, lastLoginAt, tokenVersion, passwordChangedAt, deactivatedAt, createdBy (relasi pembuat), kolom AuditLog ip dan userAgent, indeks audit aksi+createdAt, serta pengisian deactivatedAt untuk akun yang sudah nonaktif."
+  },
+  "backend/prisma/migrations/migration_lock.toml": {
+    "summary": "Berkas kunci migrasi Prisma yang menandai provider database proyek adalah PostgreSQL."
+  },
+  "backend/prisma/schema.prisma": {
+    "summary": "Skema Prisma PostgreSQL OSCE: model User (peran, nomorPeserta, kodePengawas, penguncian login, tokenVersion, pembuat), Exam, Station (skenarioConfig Json), Session, SupervisorAssignment, ExamParticipant, StationAttempt, ActionLog, Incident, Result, dan AuditLog (ip, userAgent) beserta enum status dan indeks."
+  },
+  "backend/prisma/seed.js": {
+    "summary": "Skrip seed database: membuat akun admin, pengawas, dan peserta dari seedAccounts hanya bila belum ada (hash bcrypt, createdBy, deactivatedAt), mencatat audit USER_CREATED bersumber seed, lalu find-or-create ujian contoh dengan 10 station dari template skenario bawaan."
+  },
+  "backend/prisma/seedAccounts.js": {
+    "summary": "Data akun awal seed yang bisa diuji tanpa database: SEED_ADMIN, lima SEED_PENGAWAS (PGW-001..005), sepuluh SEED_PESERTA termasuk satu akun nonaktif, listSeedAccounts, dan resolveSeedPassword yang mewajibkan SEED_DEFAULT_PASSWORD kuat di production."
+  },
+  "backend/scripts/local.js": {
+    "summary": "Runner pengembangan PostgreSQL 17 portabel pada loopback dengan data persisten di .local, kredensial acak, Prisma generate/migrate deploy, seed idempoten dan proses API. Menangani penghentian layanan serta pemulihan khusus migrasi awal yang gagal karena BOM."
+  },
+  "backend/src/app.js": {
+    "summary": "Pabrik Express dengan CORS, parser JSON, konteks audit dan route API per peran. Health memeriksa koneksi PostgreSQL serta kesegaran scheduler dan mengembalikan 503 saat belum siap tanpa membocorkan galat database."
+  },
+  "backend/src/config/database.js": {
+    "summary": "Inisialisasi PrismaClient tunggal (prisma) dan checkDatabaseHealth untuk endpoint health backend."
+  },
+  "backend/src/config/env.js": {
+    "summary": "Konfigurasi lingkungan backend (env): port, origin CORS, JWT secret dan masa berlaku token, serta mode node yang dibaca dari variabel lingkungan."
+  },
+  "backend/src/controllers/adminController.js": {
+    "summary": "Controller panel admin: handler ujian dan station (list, create, status, urutan, skenario), sesi (list, create, start-checks, start, papan station), peserta dan pengawas sesi, penilaian dan rekap hasil serta ekspor CSV, kelola akun (listUsers, createUser, updateUser), dan listAuditLogsHandler dengan Cache-Control no-store."
+  },
+  "backend/src/controllers/authController.js": {
+    "summary": "Controller autentikasi: loginHandler (POST /api/auth/login, menyetel Retry-After saat terkunci), logoutHandler (mencabut token), dan meHandler (profil publik pengguna)."
+  },
+  "backend/src/controllers/participantController.js": {
+    "summary": "Controller peserta: sesi aktif, jadwal dan waktu tunggu, status pendaftaran, polling status, detail dan sisa waktu attempt, mulai station, kirim tindakan, dan riwayat tindakan."
+  },
+  "backend/src/controllers/simulationController.js": {
+    "summary": "Controller simulasi: getScenarioByStationHandler untuk GET /api/simulation/scenarios/:stationId yang mengembalikan konfigurasi skenario 3D bagi peserta."
+  },
+  "backend/src/controllers/supervisorController.js": {
+    "summary": "Controller pengawas: daftar sesi yang ditugaskan, snapshot papan pantau sesi, pencatatan dan riwayat insiden, serta penyimpanan nilai station."
+  },
+  "backend/src/data/defaultStationScenarios.js": {
+    "summary": "Katalog skenario 3D default untuk 10 station OSCE Apoteker (DEFAULT_STATIONS_DATA) beserta buildTemplateStations dan buildFallbackScenarioConfig sebagai fallback kolom Station.skenarioConfig."
+  },
+  "backend/src/index.js": {
+    "summary": "Entry point server: memvalidasi JWT_SECRET minimal 32 karakter di production, membuat HTTP server dari createApp, memasang Socket.IO, dan menjalankan penjadwal ujian."
+  },
+  "backend/src/jobs/examScheduler.js": {
+    "summary": "Scheduler memulai sesi terjadwal melalui startSession yang sama dengan mulai manual agar validasi dan pembuatan attempt konsisten. Mengunci attempt kedaluwarsa, merotasi, menyelesaikan sesi, mengirim timer terarah dan memantau kesehatan tick."
+  },
+  "backend/src/middleware/authenticate.js": {
+    "summary": "Middleware keamanan: signAuthToken dengan klaim tv, cache status akun (TTL 5 detik) dan invalidateAuthCache, extractBearerToken, resolveAuthUser yang menolak token rusak, dicabut (TOKEN_REVOKED), atau akun nonaktif, createAuthenticate/authenticate, dan authorize per peran yang mencatat ACCESS_DENIED."
+  },
+  "backend/src/middleware/errorHandler.js": {
+    "summary": "Penanganan galat Express: notFoundHandler (404) dan errorHandler yang mengubah HttpError menjadi respons JSON {error:{code,message,details}}."
+  },
+  "backend/src/middleware/rateLimit.js": {
+    "summary": "Pembatas laju: participantActionRateLimiter untuk kiriman tindakan peserta dan loginRateLimiter (30 percobaan per 5 menit per IP) di depan POST /api/auth/login."
+  },
+  "backend/src/realtime/rooms.js": {
+    "summary": "Penamaan ruang Socket.IO: sessionRoom, participantRoom, examRoom, userRoom dengan ROOM_PREFIX."
+  },
+  "backend/src/realtime/socketServer.js": {
+    "summary": "Socket.IO dengan autentikasi token dan otorisasi ruang: peserta harus pemilik attempt; pengawas harus ditugaskan ke sesi. Emitter timer, rotasi, progres, insiden serta pencabutan sesi melalui auth:revoked."
+  },
+  "backend/src/routes/adminRoutes.js": {
+    "summary": "Rute /api/admin (authenticate + authorize ADMIN): ujian dan station, pustaka skenario, akun pengguna (GET/POST /users, PATCH /users/:id), GET /audit-logs, sesi, peserta dan pengawas sesi, syarat mulai, papan station, penilaian, rekap dan ekspor hasil."
+  },
+  "backend/src/routes/authRoutes.js": {
+    "summary": "Rute /api/auth: POST /login dengan loginRateLimiter, POST /logout dan GET /me dengan authenticate."
+  },
+  "backend/src/routes/participantRoutes.js": {
+    "summary": "Rute /api/participant untuk peran PESERTA: sesi aktif, jadwal, pendaftaran, polling status, detail dan waktu attempt, mulai attempt, serta kirim dan riwayat tindakan."
+  },
+  "backend/src/routes/simulationRoutes.js": {
+    "summary": "Rute /api/simulation: GET /scenarios/:stationId untuk konfigurasi skenario 3D peserta."
+  },
+  "backend/src/routes/supervisorRoutes.js": {
+    "summary": "Rute /api/supervisor: daftar sesi, monitor sesi, riwayat insiden, pencatatan insiden per attempt, dan penyimpanan nilai station."
+  },
+  "backend/src/services/actionService.js": {
+    "summary": "Layanan tindakan peserta: submitParticipantAction memvalidasi, mencegah duplikat via idempotencyKey, menolak aksi setelah waktu station habis berdasarkan jam server, menyimpan ActionLog; getParticipantAttemptActionHistory mengembalikan riwayat dan ringkasan. Durasi waktu dihitung konsisten memakai resolveStationDurationSeconds dari konfigurasi sesi, dengan durasi ujian sebagai cadangan."
+  },
+  "backend/src/services/adminSessionService.js": {
+    "summary": "Layanan sesi admin: serializeSession/serializeAdmin, listSessions dengan filter status/ujian/kata kunci, dan createSession yang memvalidasi ujian, durasi rotasi, nama unik, serta mencatat audit."
+  },
+  "backend/src/services/adminUserService.js": {
+    "summary": "Layanan kelola akun admin: listUsers (filter, halaman, hitungan per peran/status), createUser (cek unik 409, hash bcrypt, audit USER_CREATED), updateUser (penjaga akun sendiri, transisi aman peran/nonaktif, cabut token dan putus soket, audit USER_UPDATED/USER_DEACTIVATED); field sensitif tidak pernah dikirim."
+  },
+  "backend/src/services/auditLogQueryService.js": {
+    "summary": "Layanan baca log audit GET /api/admin/audit-logs: buildAuditWhere menggabungkan filter kategori, aksi, peran/sistem, pelaku, rentang tanggal, dan kata kunci; listAuditLogs mengembalikan log terhalaman beserta hitungan per kategori, jumlah peringatan, dan pilihan filter pelaku/aksi."
+  },
+  "backend/src/services/auditService.js": {
+    "summary": "Katalog AUDIT_CATEGORIES dan AUDIT_ACTIONS, actionsForCategory, sanitizeAuditMetadata yang membuang kunci rahasia dan membatasi ukuran, serta recordAudit/recordAuditSafely yang mengisi IP dan user agent dari konteks permintaan."
+  },
+  "backend/src/services/authService.js": {
+    "summary": "Layanan autentikasi: login dengan validasi, perbandingan bcrypt berwaktu sama, penguncian 5 kali gagal selama 60 detik, cek akun nonaktif setelah sandi benar, audit LOGIN_SUCCESS/LOGIN_FAILED/LOGIN_LOCKED; logout idempoten via tokenVersion; getProfile data publik."
+  },
+  "backend/src/services/examReadinessService.js": {
+    "summary": "Evaluasi kesiapan paket ujian (evaluateExamReadiness): jumlah station, station aktif, versi skenario semver, dan kelengkapan; resolveStatusAfterStationChange menurunkan SIAP ke DRAFT bila tidak lengkap."
+  },
+  "backend/src/services/examService.js": {
+    "summary": "Layanan ujian admin: serializeExam, listExams dengan pencarian dan filter status, createExam (opsional isi station dari template, nama unik, audit), dan updateExamStatus dengan cek kesiapan."
+  },
+  "backend/src/services/incidentService.js": {
+    "summary": "Layanan insiden: createSupervisorIncident memvalidasi catatan, memastikan pengawas ditugaskan, menyimpan dengan waktu server dan audit; listSessionIncidents dengan filter peserta dan station."
+  },
+  "backend/src/services/participantSessionService.js": {
+    "summary": "Layanan sesi peserta: payload sesi aktif dengan sisa waktu resmi, jadwal dan waktu tunggu, status pendaftaran (belum terdaftar/absen), polling status, dan sisa waktu attempt dengan cek kepemilikan. Durasi waktu dihitung konsisten memakai resolveStationDurationSeconds dari konfigurasi sesi, dengan durasi ujian sebagai cadangan."
+  },
+  "backend/src/services/resultExportService.js": {
+    "summary": "Ekspor CSV rekap hasil: toCsvCell aman dari formula injection, CSV per peserta (BOM, kolom S01..Sn) dan per station, buildExportFilename, serta exportSessionResultsCsv dengan audit."
+  },
+  "backend/src/services/resultService.js": {
+    "summary": "Layanan penilaian station: saveStationResult untuk attempt terkunci dengan otorisasi pengawas/admin, revisi nilai, ambang lulus dari ujian, status attempt DINILAI, dan audit."
+  },
+  "backend/src/services/rotationPlanService.js": {
+    "summary": "Perancangan rotasi siklik OSCE: durasi station, urutan siklik dari nomorRotasiAwal, blueprint StationAttempt, dan pembagian rotasi awal yang seimbang untuk ratusan peserta."
+  },
+  "backend/src/services/sessionLifecycleService.js": {
+    "summary": "Siklus hidup sesi: evaluateSessionStartChecks/getSessionStartChecks (ujian siap, station aktif, peserta, pengawas, jadwal) dan startSession yang membuat attempt rotasi, memulai station pertama, dan mencatat audit."
+  },
+  "backend/src/services/sessionParticipantService.js": {
+    "summary": "Layanan peserta sesi: direktori peserta aktif, daftar peserta sesi, pendaftaran via userId atau nomor peserta dengan cek duplikat dan kapasitas, serta pembatalan pendaftaran dengan audit."
+  },
+  "backend/src/services/sessionResultService.js": {
+    "summary": "Rekap hasil sesi: ringkasan nilai per peserta (rata-rata, station lulus, kelengkapan, vonis), hasil sesi dengan filter, hasil satu peserta, dan daftar sesi yang punya hasil."
+  },
+  "backend/src/services/sessionStationBoardService.js": {
+    "summary": "Papan station sesi admin: buildSessionStationBoard menghitung station aktif dan sisa waktu dari jam server; getSessionStationBoard memuat data sesi."
+  },
+  "backend/src/services/sessionSupervisorService.js": {
+    "summary": "Layanan pengawas sesi: direktori pengawas dengan penanda sudah ditugaskan dan bentrok jadwal, daftar penugasan, penugasan via userId atau kode pengawas, dan pencabutan dengan audit."
+  },
+  "backend/src/services/simulationScenarioService.js": {
+    "summary": "Layanan skenario simulasi: buildScenarioPayload, getScenarioForParticipant yang mencegah mengintip station belum giliran, dan getParticipantAttemptDetail. Durasi waktu dihitung konsisten memakai resolveStationDurationSeconds dari konfigurasi sesi, dengan durasi ujian sebagai cadangan."
+  },
+  "backend/src/services/stationLockService.js": {
+    "summary": "lockStationAttemptAndNotify mengunci StationAttempt secara atomik dan idempoten lalu memancarkan station:locked ke ruang peserta dan pengawas."
+  },
+  "backend/src/services/stationService.js": {
+    "summary": "Layanan station admin: tambah, ubah, hapus, dan urutkan ulang station dengan menjaga urutan unik, pustaka skenario, penetapan skenario 3D ke station, serta audit setiap perubahan."
+  },
+  "backend/src/services/stationStartService.js": {
+    "summary": "startParticipantStationAttempt: memulai attempt station peserta sesuai urutan rotasi, mencatat mulaiAt server, idempoten untuk attempt yang sudah berjalan. Durasi waktu dihitung konsisten memakai resolveStationDurationSeconds dari konfigurasi sesi, dengan durasi ujian sebagai cadangan."
+  },
+  "backend/src/services/stationStatisticsService.js": {
+    "summary": "Statistik nilai per station: rata-rata, median, simpangan, distribusi SCORE_BUCKETS, penanda station tersulit dan termudah."
+  },
+  "backend/src/services/supervisorMonitorService.js": {
+    "summary": "Layanan papan pantau pengawas: cek akses penugasan, daftar sesi yang ditugaskan, dan snapshot monitor sesi dengan ringkasan status peserta."
+  },
+  "backend/src/services/timerService.js": {
+    "summary": "Layanan waktu resmi server: snapshot jam server, sisa waktu attempt dari mulaiAt + durasi, waktu tunggu sesi, perhitungan massal untuk banyak peserta, dan total sisa waktu ujian."
+  },
+  "backend/src/utils/httpError.js": {
+    "summary": "Kelas HttpError dan createHttpError(status, message, code, details) untuk galat API terstruktur."
+  },
+  "backend/src/utils/requestContext.js": {
+    "summary": "Konteks per permintaan berbasis AsyncLocalStorage: buildRequestContext (IP, user agent), requestContextMiddleware, getRequestContext, dan runWithRequestContext untuk pengisian otomatis log audit."
+  },
+  "backend/src/validators/actionValidator.js": {
+    "summary": "validateActionSubmission: validasi Zod payload tindakan peserta termasuk idempotencyKey dan waktu klien."
+  },
+  "backend/src/validators/auditValidator.js": {
+    "summary": "validateAuditLogQuery untuk GET /api/admin/audit-logs: kata kunci, kategori, aksi, peran, pelaku, rentang tanggal WIB dengan batas atas eksklusif, halaman, dan ukuran halaman maks 100; tanggal salah atau terbalik ditolak 400 INVALID_AUDIT_QUERY."
+  },
+  "backend/src/validators/authValidator.js": {
+    "summary": "validateLoginPayload: menormalkan email dan menolak field kosong atau terlalu pendek dengan 400 VALIDATION_ERROR berisi fieldErrors, selaras dengan form Masuk frontend."
+  },
+  "backend/src/validators/examValidator.js": {
+    "summary": "Validasi ujian admin: query daftar ujian, payload status, dan payload pembuatan ujian."
+  },
+  "backend/src/validators/incidentValidator.js": {
+    "summary": "validateIncidentPayload: validasi catatan insiden pengawas (minimal 5 karakter) dan kategorinya."
+  },
+  "backend/src/validators/participantValidator.js": {
+    "summary": "Validasi peserta sesi: parseParticipantNumbers dari teks bebas, payload pendaftaran, dan query direktori."
+  },
+  "backend/src/validators/resultValidator.js": {
+    "summary": "validateStationGradePayload dengan koma desimal, rentang 0-100, satu desimal, dan catatan; DEFAULT_PASSING_SCORE 70."
+  },
+  "backend/src/validators/sessionValidator.js": {
+    "summary": "Validasi sesi: SESSION_STATUSES, payload pembuatan sesi gelombang dengan mulaiAt/selesaiAt bertipe Date, dan query daftar sesi."
+  },
+  "backend/src/validators/stationValidator.js": {
+    "summary": "Validasi station: identitas station, penetapan skenario, dan payload pengurutan ulang."
+  },
+  "backend/src/validators/supervisorValidator.js": {
+    "summary": "validateAssignSupervisorsPayload: userIds atau kodePengawas (teks bebas atau array) yang dinormalisasi kapital."
+  },
+  "backend/src/validators/userValidator.js": {
+    "summary": "Validasi kelola akun admin: pola nomor peserta OSCE-YYYY-NNNN dan kode PGW-NNN, payload buat akun (membuang field tak dikenal), payload ubah akun yang digabung dengan data lama dan menolak kata sandi, serta query daftar akun."
+  },
+  "backend/tests/actionService.test.js": {
+    "summary": "Uji actionService: simpan tindakan sah, cegah duplikat idempotensi, tolak tindakan setelah waktu habis, dan riwayat tindakan."
+  },
+  "backend/tests/adminSessionService.test.js": {
+    "summary": "Uji adminSessionService: pembuatan sesi TERJADWAL dengan audit, validasi payload, durasi minimal, status ujian, nama duplikat, dan filter daftar sesi."
+  },
+  "backend/tests/adminUserService.test.js": {
+    "summary": "Uji adminUserService: filter dan halaman daftar akun, pembuatan akun dengan hash, bentrok 409 termasuk P2002, ubah akun dengan audit, nonaktif yang mencabut token, dan penjaga transisi."
+  },
+  "backend/tests/auditLogQueryService.test.js": {
+    "summary": "Uji endpoint log audit: validasi query (nilai tak dikenal, tanggal WIB, tanggal salah/terbalik), buildAuditWhere, dan listAuditLogs dengan penjepitan halaman, DTO tanpa user agent, serta ringkasan dan pilihan filter."
+  },
+  "backend/tests/auditService.test.js": {
+    "summary": "Uji auditService: sanitasi metadata sensitif dan batas ukuran, pengisian IP/user agent dari konteks permintaan, penolakan entri tak lengkap, dan kelengkapan katalog aksi."
+  },
+  "backend/tests/authLogout.test.js": {
+    "summary": "Uji alur login-logout menyeluruh: token ditolak setelah logout, logout ganda idempoten, logout tanpa autentikasi 401, profil publik, dan disconnectUserSockets."
+  },
+  "backend/tests/authMiddleware.test.js": {
+    "summary": "Uji middleware autentikasi: Bearer token, pengisian req.user dari database, token rusak/kedaluwarsa, TOKEN_REVOKED, ACCOUNT_INACTIVE, cache status akun, dan authorize dengan audit ACCESS_DENIED."
+  },
+  "backend/tests/authService.test.js": {
+    "summary": "Uji authService: validasi login, login sukses dengan reset penghitung, sandi salah dengan sisa percobaan, email tak terdaftar, penguncian setelah 5 gagal, dan akun nonaktif."
+  },
+  "backend/tests/examReadinessService.test.js": {
+    "summary": "Uji kesiapan ujian: persentase kelengkapan station, syarat kualitas, penurunan status SIAP ke DRAFT, dan updateExamStatus."
+  },
+  "backend/tests/examService.test.js": {
+    "summary": "Uji examService: buat ujian DRAFT dengan audit, isi station dari template, validasi, nama duplikat, dan filter daftar ujian."
+  },
+  "backend/tests/fixtures/sessionResultsFixture.js": {
+    "summary": "Fixture buildRawSession: data mentah sesi berbentuk hasil query Prisma untuk uji rekap hasil dan statistik station."
+  },
+  "backend/tests/godot.browser.cjs": {
+    "summary": "Uji Edge melalui Playwright pada sesi QA: render Godot, raycast objek, empat aksi ke PostgreSQL, retry idempoten setelah respons hilang, pemulihan reload, notifikasi riwayat React, validasi pesan iframe dan penguncian deadline. Mempercepat timestamp hanya pada attempt QA milik fixture dan menyimpan laporan serta screenshot lokal."
+  },
+  "backend/tests/godot.setup.cjs": {
+    "summary": "Membuat akun QA peserta dan pengawas, ujian sepuluh station, serta sesi khusus pengujian Godot melalui API admin. Mendaftarkan pengguna, memulai sesi dan menyimpan fixture lokal untuk tes browser station pertama."
+  },
+  "backend/tests/incidentService.test.js": {
+    "summary": "Uji incidentService: simpan insiden dengan waktu server dan audit, tolak catatan pendek, tolak pengawas tak ditugaskan, dan filter riwayat."
+  },
+  "backend/tests/live.integration.mjs": {
+    "summary": "Tes integrasi terhadap PostgreSQL dan server lokal nyata: akun/peran, ujian sepuluh station, sesi dan pendaftaran, Socket.IO dengan penolakan ruang asing, idempotensi tindakan, kedaluwarsa/rotasi, insiden, penilaian, ekspor CSV, audit serta logout. Hanya mengubah waktu record QA yang baru dibuat."
+  },
+  "backend/tests/live.rotation.mjs": {
+    "summary": "Tes lokal lanjutan dengan fixture QA: percepat timestamp attempt milik tes untuk memverifikasi rotasi dua peserta melalui sepuluh station, penutupan sesi, dan start otomatis yang membuat attempt baru lengkap."
+  },
+  "backend/tests/participantSessionService.test.js": {
+    "summary": "Uji layanan sesi peserta: payload sesi aktif, sisa waktu resmi, cek kepemilikan attempt, waktu tunggu, dan status pendaftaran."
+  },
+  "backend/tests/realtimeScheduler.test.js": {
+    "summary": "Unit test scheduler: event timer, penguncian/rotasi, penyelesaian, pemulihan peserta tersangkut, serta penggunaan startSession dan penanganan sesi belum siap atau konflik saat start otomatis."
+  },
+  "backend/tests/resultExportService.test.js": {
+    "summary": "Uji ekspor CSV: escape sel dan formula injection, ekspor per peserta dan per station, penolakan jenis/sesi tidak valid, dan nama berkas aman."
+  },
+  "backend/tests/resultService.test.js": {
+    "summary": "Uji penilaian station: validasi nilai, penilaian attempt terkunci, revisi, ambang lulus ujian, otorisasi, dan penolakan attempt tidak layak."
+  },
+  "backend/tests/rotationPlanService.test.js": {
+    "summary": "Uji rotasi siklik: urutan 10 station, blueprint attempt tanpa duplikat, pembagian rotasi awal 500 peserta, dan prioritas durasi."
+  },
+  "backend/tests/seedAccounts.test.js": {
+    "summary": "Uji data akun seed: keunikan dan format email/nomor/kode, akun demo aktif dan nonaktif, serta aturan kata sandi seed di production."
+  },
+  "backend/tests/sessionLifecycleService.test.js": {
+    "summary": "Uji startSession: perubahan status, pembuatan attempt rotasi, pemakaian ulang attempt, penolakan 422 syarat gagal, dan evaluasi syarat mulai."
+  },
+  "backend/tests/sessionParticipantService.test.js": {
+    "summary": "Uji peserta sesi: parsing nomor peserta, pendaftaran via id dan nomor, penolakan batch duplikat, kapasitas, pembatalan, dan direktori."
+  },
+  "backend/tests/sessionResultService.test.js": {
+    "summary": "Uji rekap hasil sesi: ringkasan peserta, penyelarasan urutan station, filter vonis, hasil satu peserta, dan daftar sesi."
+  },
+  "backend/tests/sessionStationBoardService.test.js": {
+    "summary": "Uji papan station sesi: station aktif dan sisa waktu dari jam server, penanda waktu habis, dan 404 sesi."
+  },
+  "backend/tests/sessionSupervisorService.test.js": {
+    "summary": "Uji pengawas sesi: penugasan via id dan kode, aturan status sesi, penolakan batch duplikat, direktori dengan penanda bentrok."
+  },
+  "backend/tests/simulationScenarioService.test.js": {
+    "summary": "Uji skenario simulasi: tolak akses station belum giliran, kembalikan konfigurasi dan sisa waktu, serta detail attempt."
+  },
+  "backend/tests/socketEmitter.test.js": {
+    "summary": "Uji createRealtimeEmitter: timer:tick ke ruang peserta, station:locked dan rotation:next ke ruang terkait."
+  },
+  "backend/tests/stationLockService.test.js": {
+    "summary": "Uji lockStationAttemptAndNotify: penguncian dengan event station:locked dan sifat idempoten."
+  },
+  "backend/tests/stationService.test.js": {
+    "summary": "Uji stationService dengan fake Prisma unik: sisip, ubah, urutkan ulang, hapus station, kuota, dan penolakan saat ujian berjalan."
+  },
+  "backend/tests/stationStartService.test.js": {
+    "summary": "Uji startParticipantStationAttempt: tolak loncat urutan, tolak sesi belum aktif, catat mulaiAt server, dan idempoten."
+  },
+  "backend/tests/stationStatisticsService.test.js": {
+    "summary": "Uji statistik station: rata-rata, median, simpangan, distribusi, station tersulit/termudah, dan 404."
+  },
+  "backend/tests/supervisorMonitorService.test.js": {
+    "summary": "Uji papan pantau pengawas: tolak pengawas tak ditugaskan dan ringkasan status snapshot monitor."
+  },
+  "backend/tests/timerService.test.js": {
+    "summary": "Uji timerService: sisa waktu resmi, kedaluwarsa, station belum mulai, waktu tunggu sesi, batch 500 peserta, dan total sisa ujian."
+  },
+  "frontend/index.html": {
+    "summary": "Dokumen HTML utama Vite untuk frontend OSCE Farma 3D: metadata halaman, wadah root, dan pemuatan src/main.jsx."
+  },
+  "frontend/package-lock.json": {
+    "summary": "Lockfile frontend React, Vite dan socket.io-client beserta dependensi transitif untuk instalasi yang dapat direproduksi."
+  },
+  "frontend/package.json": {
+    "summary": "Manifest React/Vite dengan skrip dev/build/preview dan socket.io-client untuk monitoring serta timer real-time yang terautentikasi."
+  },
+  "frontend/src/App.jsx": {
+    "summary": "Komponen akar App yang merender AppRoutes."
+  },
+  "frontend/src/components/admin/ExamFormModal.jsx": {
+    "summary": "Dialog pembuatan paket ujian OSCE baru dengan validasi form dan opsi isi station dari template (data tiruan)."
+  },
+  "frontend/src/components/admin/ExamReadinessChecklist.jsx": {
+    "summary": "Panel indikator kelengkapan 10 station dan kontrol status kesiapan ujian DRAFT ke SIAP."
+  },
+  "frontend/src/components/admin/ParticipantResultRecap.jsx": {
+    "summary": "Rekap hasil per peserta: daftar dengan pencarian dan filter kelulusan, kartu rincian nilai 10 station, catatan penilai, station terkuat dan terlemah."
+  },
+  "frontend/src/components/admin/ResultExportActions.jsx": {
+    "summary": "Tombol aksi ekspor CSV rekap hasil per peserta atau per station (data tiruan)."
+  },
+  "frontend/src/components/admin/ScenarioAssignmentModal.jsx": {
+    "summary": "Dialog penetapan dan pratinjau paket skenario simulasi 3D Godot untuk satu station."
+  },
+  "frontend/src/components/admin/SessionFormModal.jsx": {
+    "summary": "Dialog pembuatan sesi gelombang dengan validasi jadwal, bentrok sesi, dan status paket ujian."
+  },
+  "frontend/src/components/admin/SessionParticipantPanel.jsx": {
+    "summary": "Panel peserta sesi: kuota, pencarian dan filter, pendaftaran dari direktori dengan cek duplikat, serta pembatalan selama sesi Terjadwal."
+  },
+  "frontend/src/components/admin/SessionStationBoard.jsx": {
+    "summary": "Papan station sesi berjalan: jumlah peserta per station dan progres rotasi dihitung dari station awal."
+  },
+  "frontend/src/components/admin/SessionStatusControls.jsx": {
+    "summary": "Kontrol status sesi: checklist syarat mulai, tombol Mulai/Batalkan/Akhiri dengan konfirmasi, dan simulasi penolakan server."
+  },
+  "frontend/src/components/admin/SessionSupervisorPanel.jsx": {
+    "summary": "Panel pengawas sesi: rasio pengawas-peserta, penugasan dari direktori dengan validasi duplikat dan bentrok jadwal, serta pencabutan penugasan."
+  },
+  "frontend/src/components/admin/StationGradingModal.jsx": {
+    "summary": "Dialog penilaian satu station untuk satu peserta, termasuk revisi nilai yang sudah ada (data tiruan)."
+  },
+  "frontend/src/components/admin/StationIdentityModal.jsx": {
+    "summary": "Dialog pengaturan urutan dan identitas station: nama, deskripsi kompetensi, dan status aktif."
+  },
+  "frontend/src/components/admin/StationResultSummary.jsx": {
+    "summary": "Ringkasan hasil per station: rata-rata, rentang nilai, tingkat lulus ambang, status penilaian, dan penanda station yang perlu perhatian."
+  },
+  "frontend/src/components/admin/UserFormModal.jsx": {
+    "summary": "Form tambah/ubah akun pengguna dengan validasi langsung, pilihan peran, isian otomatis nomor peserta/kode pengawas, perlindungan akun sendiri, dan simulasi respons server bentrok/galat."
+  },
+  "frontend/src/components/common/LogoutButton.jsx": {
+    "summary": "Konfirmasi logout memanggil endpoint server untuk mencabut token, lalu membersihkan sesi lokal dan mengarahkan ke halaman masuk; memperingatkan bahwa timer server tetap berjalan."
+  },
+  "frontend/src/components/common/RoleNavMenu.jsx": {
+    "summary": "Menu navigasi sesuai peran yang dilipat menjadi tombol Menu di layar sempit dengan dukungan aria-expanded dan Escape."
+  },
+  "frontend/src/components/common/RoleTopBar.jsx": {
+    "summary": "Bilah atas per peran berisi menu navigasi, identitas pengguna yang masuk, dan tombol Keluar."
+  },
+  "frontend/src/components/common/ServerCountdownTimer.jsx": {
+    "summary": "Komponen hitung mundur berbasis waktu server dengan varian panel (bilah progres dan urgensi) dan compact."
+  },
+  "frontend/src/components/pengawas/IncidentHistoryPanel.jsx": {
+    "summary": "Riwayat insiden sesi untuk pengawas dengan filter peserta dan nomor station."
+  },
+  "frontend/src/components/pengawas/IncidentModalForm.jsx": {
+    "summary": "Dialog pencatatan insiden per peserta/station dari papan pantau dengan validasi catatan minimal 5 karakter."
+  },
+  "frontend/src/components/pengawas/MonitorSummaryAndFilters.jsx": {
+    "summary": "Ringkasan status peserta yang juga berfungsi sebagai filter cepat, plus pencarian dan filter nomor station."
+  },
+  "frontend/src/components/peserta/ActionFeedbackHistoryPanel.jsx": {
+    "summary": "Panel umpan balik validasi server dan riwayat tindakan terfilter di halaman simulasi station peserta."
+  },
+  "frontend/src/components/peserta/ActiveStationCard.jsx": {
+    "summary": "Kartu station aktif peserta: identitas station, sisa waktu server, dan tombol masuk station."
+  },
+  "frontend/src/components/peserta/EnterStationButton.jsx": {
+    "summary": "Tombol masuk station dengan status memuat, terkunci, dan galat saat memulai attempt."
+  },
+  "frontend/src/components/peserta/ExamRotationTimerWidget.jsx": {
+    "summary": "Widget sisa waktu station dan estimasi total ujian, kanal sinkronisasi Socket.IO/REST, dan sinkron manual."
+  },
+  "frontend/src/components/peserta/GodotScenarioLoader.jsx": {
+    "summary": "Pemuat modul simulasi 3D Godot 4.3 (stub) dengan siklus inisialisasi, unduh, siap, galat, dan terkunci tanpa menghentikan timer."
+  },
+  "frontend/src/components/peserta/GodotStation.jsx": {
+    "summary": "Memuat build Godot station pertama dalam iframe lokal dan meneruskan konteks sesi lewat postMessage tanpa token di URL. Memverifikasi origin dan window pengirim, meneruskan penguncian, menangani status loading, menyediakan reload dan memicu pembaruan riwayat setelah aksi Godot."
+  },
+  "frontend/src/components/peserta/InteractiveActionQueuePanel.jsx": {
+    "summary": "Panel antrean pengiriman tindakan peserta dengan simulasi jaringan putus dan kirim ulang idempoten."
+  },
+  "frontend/src/components/peserta/ParticipantTopNav.jsx": {
+    "summary": "Navigasi atas khusus peserta berisi identitas peserta, menu, dan tombol Keluar."
+  },
+  "frontend/src/components/peserta/SessionWaitingPanel.jsx": {
+    "summary": "Panel ruang tunggu sesi peserta dengan hitung mundur menuju waktu mulai."
+  },
+  "frontend/src/components/peserta/StationConnectionBanner.jsx": {
+    "summary": "Spanduk peringatan saat koneksi terputus atau konfigurasi skenario gagal dimuat, beserta langkah pemulihan."
+  },
+  "frontend/src/components/peserta/StationLockedState.jsx": {
+    "summary": "Tampilan station terkunci saat waktu habis: ringkasan, kontrol aksi dinonaktifkan, dan tombol ke station berikutnya."
+  },
+  "frontend/src/components/peserta/StationTimerPanel.jsx": {
+    "summary": "Penampil sisa waktu station dengan peringatan 2 menit dan 30 detik, status kanal sinkronisasi, dan sinkron manual."
+  },
+  "frontend/src/components/peserta/StationTransitionBanner.jsx": {
+    "summary": "Banner transisi otomatis saat sesi aktif atau peserta berpindah ke station berikutnya."
+  },
+  "frontend/src/components/peserta/UnregisteredParticipantNotice.jsx": {
+    "summary": "Tampilan untuk peserta yang belum terdaftar di sesi aktif atau kehadirannya tidak aktif."
+  },
+  "frontend/src/features/admin/mockAdminExams.js": {
+    "summary": "Data tiruan Kelola Ujian & Station: daftar ujian, validasi ujian dan station, urutan station, pustaka skenario, penetapan skenario, evaluasi kesiapan, dan toggle status SIAP."
+  },
+  "frontend/src/features/admin/mockAdminResults.js": {
+    "summary": "Data tiruan rekap hasil: sesi hasil, nilai per station, validasi dan simpan nilai, ringkasan peserta dan station, serta pembuatan CSV ekspor."
+  },
+  "frontend/src/features/admin/mockAdminSessions.js": {
+    "summary": "Data tiruan Kelola Sesi & Peserta: daftar sesi, validasi form dan bentrok jadwal, pendaftaran dan pembatalan peserta, penugasan pengawas, dan syarat mulai sesi."
+  },
+  "frontend/src/features/admin/mockAdminUsers.js": {
+    "summary": "Data tiruan akun pengguna: 28 akun seed, normalisasi query, pencarian/filter/urut/halaman, store dalam memori, saran kode berikutnya, cek kekuatan sandi, validasi form, serta stub buat/ubah akun."
+  },
+  "frontend/src/features/admin/mockAuditLogs.js": {
+    "summary": "Data tiruan log audit: kategori dan katalog aksi, log contoh, appendMockAuditLog, deskripsi log, normalisasi query, pilihan filter, dan query terfilter per hari."
+  },
+  "frontend/src/features/auth/auth.js": {
+    "summary": "Layanan autentikasi nyata menggunakan POST /api/auth/login dan logout, sesi tab, label serta tujuan peran dan validasi form. Sesi mock lama ditolak oleh penyimpanan API; logout selalu membersihkan sesi lokal."
+  },
+  "frontend/src/features/auth/mockAuth.js": {
+    "summary": "Autentikasi tiruan: akun demo tiga peran, validasi form masuk, penguncian 5 gagal selama 60 detik, simpan/baca/hapus sesi lokal, dan status sesi (none/expired/active) yang murni."
+  },
+  "frontend/src/features/auth/mockRoleDashboards.js": {
+    "summary": "Data tiruan dashboard per peran: ringkasan admin dan pengawas serta pengguna demo."
+  },
+  "frontend/src/features/auth/roleMenu.js": {
+    "summary": "Menu navigasi per peran (admin, pengawas, peserta), pemetaan prefiks path ke peran, cek izin path, dan pencarian menu aktif."
+  },
+  "frontend/src/features/auth/useRoleUser.js": {
+    "summary": "Hook useRoleUser: pengguna aktif dari sesi masuk atau akun contoh peran sebagai fallback demo."
+  },
+  "frontend/src/features/pengawas/mockSupervisorMonitor.js": {
+    "summary": "Data tiruan pengawas: sesi yang ditugaskan, snapshot papan pantau, dan pengiriman insiden."
+  },
+  "frontend/src/features/peserta/mockActionQueue.js": {
+    "summary": "Stub pengiriman tindakan peserta dengan idempotencyKey, validasi, dan simulasi kegagalan jaringan."
+  },
+  "frontend/src/features/peserta/mockParticipantSession.js": {
+    "summary": "Data tiruan sesi peserta aktif, sisa waktu attempt, dan mulai station mengikuti kontrak REST peserta."
+  },
+  "frontend/src/features/peserta/mockStationScenarios.js": {
+    "summary": "Data tiruan skenario station 3D Godot: lembar kasus klinis, objek interaktif, dan daftar tindakan."
+  },
+  "frontend/src/features/peserta/stationRotation.js": {
+    "summary": "Logika rotasi station sisi klien: urutan siklik dari nomor rotasi awal, maju otomatis saat waktu habis, dan pengaturan sisa waktu."
+  },
+  "frontend/src/hooks/useAttemptTimePolling.js": {
+    "summary": "Hook fallback polling REST untuk sisa waktu attempt dan status saat kanal Socket.IO terputus."
+  },
+  "frontend/src/hooks/useLive.js": {
+    "summary": "Hook useResource memuat REST dengan pembatalan request dan perlindungan respons usang; useRealtime mengautentikasi Socket.IO dan bergabung ulang ke ruang setelah reconnect; useRemaining menghitung tampilan waktu dari snapshot server dan performance.now."
+  },
+  "frontend/src/hooks/useMockSupervisorStream.js": {
+    "summary": "Hook simulasi stream real-time pengawas (timer:tick, participant:progress, rotation:next) dengan jeda dan simulasi putus."
+  },
+  "frontend/src/hooks/useServerCountdown.js": {
+    "summary": "Hook hitung mundur berbasis sisa detik server dengan syncKey dan formatSecondsToClock."
+  },
+  "frontend/src/lib/api.js": {
+    "summary": "Klien REST same-origin /api dengan Bearer token, deadline AbortSignal.timeout, cancellation gabungan, pemetaan galat dan event sesi kedaluwarsa. Mengelola sesi sessionStorage yang sah dan menolak token prototipe."
+  },
+  "frontend/src/main.jsx": {
+    "summary": "Entry point React: merender App dalam StrictMode dan BrowserRouter serta memuat stylesheet token dan dashboard."
+  },
+  "frontend/src/pages/admin/DashboardAdminPage.jsx": {
+    "summary": "Dashboard Admin (data tiruan): ringkasan ujian, sesi, peserta, dan nilai yang menunggu dinilai."
+  },
+  "frontend/src/pages/admin/KelolaAkunPage.jsx": {
+    "summary": "Halaman /admin/akun: daftar akun dengan pencarian, filter peran/status, urutan, halaman yang disinkronkan ke URL, serta tambah/ubah/nonaktifkan akun yang mencatat log audit tiruan."
+  },
+  "frontend/src/pages/admin/KelolaSesiPage.jsx": {
+    "summary": "Halaman Kelola Sesi: daftar sesi, detail sesi, panel peserta dan pengawas, kontrol status, dan papan station."
+  },
+  "frontend/src/pages/admin/KelolaUjianPage.jsx": {
+    "summary": "Halaman Kelola Ujian: daftar ujian, detail station, identitas dan urutan station, penetapan skenario, dan kesiapan ujian."
+  },
+  "frontend/src/pages/admin/LogAuditPage.jsx": {
+    "summary": "Halaman /admin/audit: log audit hanya-baca dikelompokkan per hari dengan detail yang bisa dibuka, filter kategori, peran, pelaku, aksi, dan rentang tanggal, chip filter aktif, serta halaman."
+  },
+  "frontend/src/pages/admin/RekapHasilPage.jsx": {
+    "summary": "Halaman Rekap Hasil: matriks nilai peserta x 10 station, ringkasan peserta dan station, penilaian, dan ekspor CSV."
+  },
+  "frontend/src/pages/auth/AksesDitolakPage.jsx": {
+    "summary": "Halaman 403 saat akun membuka halaman milik peran lain, dengan tautan ke beranda perannya."
+  },
+  "frontend/src/pages/auth/MasukPage.jsx": {
+    "summary": "Form login nyata memakai API autentikasi backend, validasi email/password, penanganan galat dan lockout, penyimpanan sesi serta redirect sesuai peran tanpa pintasan mock."
+  },
+  "frontend/src/pages/live/AdminPages.jsx": {
+    "summary": "Halaman admin aktif berbasis API nyata: dashboard, CRUD ujian dan station, sesi, pencarian dan penugasan akun, aktivasi akun, audit berpaginasi, rekap/penilaian dan unduhan CSV. Mutasi dimuat ulang dari PostgreSQL tanpa data mock."
+  },
+  "frontend/src/pages/live/ExamPages.jsx": {
+    "summary": "Halaman aktif peserta, station dan monitor pengawas memakai REST serta Socket.IO. Station Skrining Resep menampilkan GodotStation asli dengan alternatif aksi HTML; station lainnya tetap memakai konfigurasi tindakan backend, disertai timer resmi, riwayat dan penguncian."
+  },
+  "frontend/src/pages/live/LiveShell.jsx": {
+    "summary": "Kerangka route aktif dengan navigasi peran, profil sesi, verifikasi /auth/me dan redirect ketika token dicabut atau kedaluwarsa."
+  },
+  "frontend/src/pages/live/shared.jsx": {
+    "summary": "Komponen formulir, tabel, status pemuatan dan tombol aksi untuk halaman operasional; nama aksesibel eksplisit, validasi browser, pesan server dan pencegahan submit ganda."
+  },
+  "frontend/src/pages/pengawas/DashboardPengawasPage.jsx": {
+    "summary": "Dashboard Pengawas: sesi yang ditugaskan, peserta aktif, waktu kritis, dan insiden (data tiruan)."
+  },
+  "frontend/src/pages/pengawas/PapanPantauPengawasPage.jsx": {
+    "summary": "Papan pantau pengawas: ringkasan dan filter status peserta, tabel peserta real-time tiruan, pencatatan dan riwayat insiden."
+  },
+  "frontend/src/pages/peserta/DashboardPesertaPage.jsx": {
+    "summary": "Dashboard peserta: sesi aktif atau ruang tunggu, kartu station aktif, status pendaftaran, dan toolbar uji state tiruan."
+  },
+  "frontend/src/pages/peserta/StationPesertaPage.jsx": {
+    "summary": "Halaman simulasi station: viewport 3D Godot (stub), instruksi klinis, timer, antrean tindakan, umpan balik, dan state terkunci."
+  },
+  "frontend/src/pages/peserta/UjianSelesaiPage.jsx": {
+    "summary": "Halaman ujian selesai bagi peserta setelah seluruh station dilalui."
+  },
+  "frontend/src/pages/peserta/UjianStationPage.jsx": {
+    "summary": "Halaman ujian station: pita progres rotasi 10 station, timer, transisi otomatis, dan fallback polling."
+  },
+  "frontend/src/routes/AppRoutes.jsx": {
+    "summary": "Route /masuk dan semua halaman peran aktif kini menunjuk LiveShell serta halaman berbasis REST/Socket.IO, dibatasi RequireRole. Halaman mock lama tidak diimpor oleh route aplikasi."
+  },
+  "frontend/src/routes/RequireRole.jsx": {
+    "summary": "Penjaga rute per peran (tiruan): belum masuk diarahkan ke /masuk dengan halaman tujuan, sesi kedaluwarsa diberi pesan, peran salah ke /akses-ditolak; RoleHomeRedirect mengarahkan ke beranda peran."
+  },
+  "frontend/src/styles/dashboard.css": {
+    "summary": "Stylesheet utama aplikasi: header klinis, dashboard tiga peran, panel admin ujian/sesi/hasil, daftar dan form akun, log audit dan chip filter, papan pantau pengawas, halaman station peserta, serta aturan responsif seluler."
+  },
+  "frontend/src/styles/live.css": {
+    "summary": "Gaya halaman live untuk kartu, tabel, formulir, status koneksi dan timer. Iframe Godot memakai rasio ukuran viewport scene serta lebar responsif dalam halaman peserta."
+  },
+  "frontend/src/styles/tokens.css": {
+    "summary": "Token desain: palet klinis teal dan slate dengan aksen amber, tipografi, spasi, radius, dan bayangan sebagai variabel CSS."
+  },
+  "frontend/vite.config.js": {
+    "summary": "Konfigurasi React Vite dengan server loopback port 5173 dan proxy /api serta /socket.io termasuk WebSocket ke backend lokal port 4000."
+  },
+  "README.md": {
+    "summary": "Petunjuk menjalankan PostgreSQL portabel, API dan frontend beserta akun seed lokal, uji integrasi dan batas implementasi. Mendokumentasikan build Godot 4.3, template Web tanpa thread, jalur aset deployment, kontrak komunikasi iframe dan pengujian station pertama; sembilan station lainnya belum memiliki scene 3D."
+  },
+  "simulation/bridge.js": {
+    "summary": "Jembatan browser antara iframe Godot dan halaman React yang hanya menerima inisialisasi dan penguncian dari parent berorigin sama. Menyediakan konteks sesi di memori bagi JavaScriptBridge dan meneruskan status scene serta perubahan aksi tanpa menyertakan kredensial."
+  },
+  "simulation/build.ps1": {
+    "summary": "Skrip build memvalidasi editor Godot dan template Web lokal, mengimpor sumber scene, mengekspor release ke public frontend dan menyalin bridge browser. Menghentikan proses bila impor atau ekspor gagal."
+  },
+  "simulation/export_presets.cfg": {
+    "summary": "Preset ekspor Godot Web menggunakan template lokal tanpa thread dan menyisipkan bridge browser. Menghasilkan aset station pertama pada folder public frontend untuk disajikan bersama aplikasi."
+  },
+  "simulation/project.godot": {
+    "summary": "Konfigurasi proyek Godot 4.3 untuk station Skrining Resep, scene utama station.tscn, viewport 1100 kali 720 dan renderer Compatibility yang mendukung ekspor WebGL 2."
+  },
+  "simulation/station.gd": {
+    "summary": "Scene 3D prosedural dengan ruang farmasi, resep, komputer, telepon dan catatan yang dipilih lewat raycast atau keyboard. HTTPRequest membaca konfigurasi dan waktu resmi serta mengirim empat jenis tindakan ke API peserta dengan idempotensi; memulihkan riwayat, mengunci saat tidak terverifikasi atau waktu habis, dan melaporkan status melalui JavaScriptBridge."
+  },
+  "simulation/station.tscn": {
+    "summary": "Scene utama Node3D SkriningResep yang memuat station.gd untuk membangun geometri, pencahayaan, kamera, antarmuka dan koneksi REST saat dijalankan."
+  }
+}

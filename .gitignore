@@ -1,0 +1,9 @@
+**/node_modules/
+**/dist/
+**/.env*
+!**/.env.example
+.local/
+.qa/
+*.log
+simulation/.godot/
+frontend/public/godot-exports/

@@ -1,0 +1,318 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  PENGAWAS
+  PESERTA
+}
+
+enum ExamStatus {
+  DRAFT
+  SIAP
+  BERJALAN
+  SELESAI
+}
+
+enum SessionStatus {
+  TERJADWAL
+  BERJALAN
+  SELESAI
+  DIBATALKAN
+}
+
+enum ParticipantStatus {
+  TERDAFTAR
+  BERJALAN
+  SELESAI
+  TIDAK_HADIR
+}
+
+enum AttemptStatus {
+  BELUM
+  BERJALAN
+  TERKUNCI
+  DINILAI
+}
+
+model User {
+  id                String    @id @default(uuid())
+  nama              String
+  email             String    @unique
+  passwordHash      String
+  role              UserRole
+  nomorPeserta      String?
+  /// Kode unik pengawas (mis. PGW-001) untuk penugasan cepat via kode; null untuk non-pengawas.
+  kodePengawas      String?   @unique
+  isActive          Boolean   @default(true)
+  /// Penguncian login: jumlah gagal berturut-turut; dikunci sampai lockedUntil setelah 5x gagal.
+  failedLoginCount  Int       @default(0)
+  lockedUntil       DateTime?
+  lastLoginAt       DateTime?
+  /// Dinaikkan saat logout / nonaktif / reset sandi agar token JWT lama langsung tidak berlaku.
+  tokenVersion      Int       @default(0)
+  passwordChangedAt DateTime?
+  deactivatedAt     DateTime?
+  /// Admin pembuat akun (null untuk akun seed / dibuat sistem).
+  createdBy         String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  createdExams           Exam[]                 @relation("ExamCreator")
+  createdSessions        Session[]              @relation("SessionCreator")
+  examParticipations     ExamParticipant[]      @relation("ParticipantUser")
+  registeredParticipants ExamParticipant[]      @relation("ParticipantRegistrar")
+  supervisorAssignments  SupervisorAssignment[] @relation("SupervisorUser")
+  assignedSupervisors    SupervisorAssignment[] @relation("SupervisorAssigner")
+  reportedIncidents      Incident[]             @relation("IncidentReporter")
+  gradedResults          Result[]               @relation("ResultGrader")
+  auditLogs              AuditLog[]
+  creator                User?                  @relation("UserCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  createdUsers           User[]                 @relation("UserCreator")
+
+  @@index([role, isActive])
+  @@index([nomorPeserta])
+  @@index([createdBy])
+  @@index([createdAt])
+}
+
+/// Paket ujian OSCE (POST /api/admin/exams). Status DRAFT -> SIAP hanya bila seluruh
+/// `jumlahStation` station aktif sudah lengkap identitas & skenario 3D-nya; station dan
+/// skenario terkunci (tidak dapat diubah) saat status BERJALAN/SELESAI.
+model Exam {
+  id                 String     @id @default(uuid())
+  nama               String
+  tanggal            DateTime   @db.Date
+  jumlahStation      Int        @default(10)
+  durasiStationDetik Int        @default(600)
+  /// Ambang lulus per station & rata-rata akhir (asumsi default 70; dapat diatur per ujian).
+  ambangLulus        Decimal    @default(70) @db.Decimal(5, 2)
+  status             ExamStatus @default(DRAFT)
+  createdBy          String
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  creator  User      @relation("ExamCreator", fields: [createdBy], references: [id])
+  stations Station[]
+  sessions Session[]
+
+  @@index([status, tanggal])
+  @@index([nama])
+  @@index([createdBy, createdAt])
+}
+
+/// Station ujian beserta penetapan skenario simulasi 3D (POST /api/admin/exams/:id/stations).
+/// `urutan` unik per ujian (1..jumlahStation); penataan ulang urutan dilakukan dalam transaksi.
+model Station {
+  id             String   @id @default(uuid())
+  examId         String
+  urutan         Int
+  nama           String
+  deskripsi      String   @db.Text
+  /// Path paket skenario Godot: '/simulations/...' atau URL https.
+  skenarioPath   String
+  /// Versi skenario format semver tiga angka (mis. 1.0.0).
+  versiSkenario  String   @default("1.0.0")
+  /// Konfigurasi skenario 3D: { kodeSkenario, webExportUrl, ruangan, objek[], tindakanWajib[], ... }.
+  /// Bila null, backend memakai fallback dari src/data/defaultStationScenarios.js.
+  skenarioConfig Json?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  exam            Exam             @relation(fields: [examId], references: [id], onDelete: Cascade)
+  stationAttempts StationAttempt[]
+
+  @@unique([examId, urutan])
+  @@index([examId, isActive])
+  @@index([skenarioPath, versiSkenario])
+}
+
+/// Sesi/gelombang ujian (POST /api/admin/sessions). `mulaiAt`/`selesaiAt` adalah jadwal;
+/// `dimulaiAt`/`diakhiriAt` adalah waktu aktual transisi status oleh admin/scheduler.
+/// Transisi: TERJADWAL -> BERJALAN -> SELESAI, atau TERJADWAL -> DIBATALKAN (dengan alasan).
+/// Peserta & pengawas hanya dapat diubah selama status TERJADWAL. Nama sesi unik per ujian
+/// (kecuali sesi DIBATALKAN) ditegakkan di service, bukan constraint DB.
+model Session {
+  id                String        @id @default(uuid())
+  examId            String
+  nama              String
+  mulaiAt           DateTime
+  selesaiAt         DateTime
+  status            SessionStatus @default(TERJADWAL)
+  kapasitas         Int           @default(500)
+  durasiRotasiDetik Int?
+  dimulaiAt         DateTime?
+  diakhiriAt        DateTime?
+  dibatalkanAt      DateTime?
+  alasanBatal       String?
+  createdBy         String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  exam         Exam                   @relation(fields: [examId], references: [id], onDelete: Cascade)
+  creator      User?                  @relation("SessionCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  participants ExamParticipant[]
+  supervisors  SupervisorAssignment[]
+
+  @@index([examId, nama])
+  @@index([examId, status])
+  @@index([status, mulaiAt])
+  @@index([mulaiAt, selesaiAt])
+  @@index([createdBy])
+}
+
+/// Penugasan pengawas ke sesi (POST /api/admin/sessions/:id/supervisors). Boleh ditambah saat
+/// sesi TERJADWAL/BERJALAN, dicabut hanya saat TERJADWAL. Pengawas tidak boleh mengawasi dua sesi
+/// aktif yang jadwalnya beririsan (ditegakkan di service). `assignedBy` = admin yang menugaskan.
+model SupervisorAssignment {
+  id         String   @id @default(uuid())
+  sessionId  String
+  userId     String
+  assignedBy String?
+  createdAt  DateTime @default(now())
+
+  session  Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user     User    @relation("SupervisorUser", fields: [userId], references: [id], onDelete: Cascade)
+  assigner User?   @relation("SupervisorAssigner", fields: [assignedBy], references: [id], onDelete: SetNull)
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+  @@index([assignedBy])
+}
+
+/// Peserta terdaftar pada satu sesi (POST /api/admin/sessions/:id/participants).
+/// `nomorRotasiAwal` = station awal rotasi (dibagi bergilir 1..jumlahStation saat pendaftaran);
+/// satu akun hanya sekali per sesi, dan tidak boleh di sesi lain yang memakai ujian sama
+/// atau jadwalnya beririsan (ditegakkan di service). `registeredBy` = admin pendaftar.
+model ExamParticipant {
+  id                  String            @id @default(uuid())
+  sessionId           String
+  userId              String
+  nomorRotasiAwal     Int               @default(1)
+  currentStationIndex Int               @default(0)
+  status              ParticipantStatus @default(TERDAFTAR)
+  startedAt           DateTime?
+  rotasiTerakhirAt    DateTime?
+  finishedAt          DateTime?
+  registeredBy        String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  session         Session          @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user            User             @relation("ParticipantUser", fields: [userId], references: [id], onDelete: Cascade)
+  registrar       User?            @relation("ParticipantRegistrar", fields: [registeredBy], references: [id], onDelete: SetNull)
+  stationAttempts StationAttempt[]
+
+  @@unique([sessionId, userId])
+  @@index([sessionId, status])
+  @@index([sessionId, nomorRotasiAwal])
+  @@index([userId, status])
+}
+
+model StationAttempt {
+  id                String        @id @default(uuid())
+  examParticipantId String
+  stationId         String
+  urutanRotasi      Int
+  mulaiAt           DateTime?
+  selesaiAt         DateTime?
+  status            AttemptStatus @default(BELUM)
+  sisaWaktuDetik    Int           @default(600)
+  lockedReason      String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  examParticipant ExamParticipant @relation(fields: [examParticipantId], references: [id], onDelete: Cascade)
+  station         Station         @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  actionLogs      ActionLog[]
+  incidents       Incident[]
+  result          Result?
+
+  @@unique([examParticipantId, stationId])
+  @@unique([examParticipantId, urutanRotasi])
+  @@index([status, mulaiAt])
+  @@index([examParticipantId, status])
+}
+
+model ActionLog {
+  id               String   @id @default(uuid())
+  stationAttemptId String
+  tipeAksi         String
+  payload          Json
+  clientTimestamp  DateTime
+  serverTimestamp  DateTime @default(now())
+  isValid          Boolean  @default(true)
+  alasanValidasi   String?
+  idempotencyKey   String   @unique
+  createdAt        DateTime @default(now())
+
+  stationAttempt StationAttempt @relation(fields: [stationAttemptId], references: [id], onDelete: Cascade)
+
+  @@index([stationAttemptId, serverTimestamp])
+}
+
+model Incident {
+  id               String   @id @default(uuid())
+  stationAttemptId String
+  reportedBy       String
+  catatan          String   @db.Text
+  createdAt        DateTime @default(now())
+
+  stationAttempt StationAttempt @relation(fields: [stationAttemptId], references: [id], onDelete: Cascade)
+  reporter       User           @relation("IncidentReporter", fields: [reportedBy], references: [id])
+
+  @@index([stationAttemptId, createdAt])
+  @@index([reportedBy, createdAt])
+  @@index([createdAt])
+}
+
+/// Nilai satu station untuk satu peserta (PUT /api/admin/attempts/:id/result). Hanya attempt
+/// TERKUNCI/DINILAI yang dapat dinilai; nilai 0-100 (maks 1 desimal), catatan wajib bila di bawah
+/// ambang. `ambangLulus` adalah salinan ambang ujian saat dinilai agar rekap tetap stabil, dan
+/// `revisi` bertambah setiap kali nilai diubah (riwayat lengkap ada di AuditLog).
+model Result {
+  id               String   @id @default(uuid())
+  stationAttemptId String   @unique
+  nilai            Decimal  @db.Decimal(5, 2)
+  ambangLulus      Decimal  @default(70) @db.Decimal(5, 2)
+  lulus            Boolean  @default(false)
+  catatan          String?  @db.Text
+  dinilaiOleh      String
+  dinilaiAt        DateTime @default(now())
+  revisi           Int      @default(0)
+  updatedAt        DateTime @default(now()) @updatedAt
+
+  stationAttempt StationAttempt @relation(fields: [stationAttemptId], references: [id], onDelete: Cascade)
+  grader         User           @relation("ResultGrader", fields: [dinilaiOleh], references: [id])
+
+  @@index([dinilaiOleh, dinilaiAt])
+  @@index([lulus])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  /// Pelaku; null untuk aksi sistem / percobaan masuk tanpa akun yang cocok.
+  userId    String?
+  aksi      String
+  entitas   String
+  entitasId String
+  metadata  Json?
+  /// Alamat IP & user agent peminta (dipotong 45 / 300 karakter).
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entitas, entitasId])
+  @@index([userId, createdAt])
+  @@index([aksi, createdAt])
+  @@index([createdAt])
+}

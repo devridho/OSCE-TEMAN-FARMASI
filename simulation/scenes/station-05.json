@@ -1,0 +1,10 @@
+{
+  "number":5,"code":"SCN-05-ANTIBIOTIK","title":"PENYERAHAN ANTIBIOTIK","accent":"9cb6c9",
+  "types":["CEK_ALERGI","REKONSTITUSI","TULIS_ETIKET","EDUKASI_HABISKAN"],
+  "names":["1 CEK ALERGI","2 REKONSTITUSI","3 ETIKET","4 EDUKASI"],
+  "props":[
+    {"kind":"bottle","label":"1 SIRUP KERING","position":[-2.4,0.95,0],"actions":[0],"color":"a87942"},
+    {"kind":"beaker","label":"2 AIR & GELAS UKUR","position":[0,0.95,-0.7],"actions":[1],"color":"78bbc4"},
+    {"kind":"document","label":"3 / 4 ETIKET PUTIH","position":[2.3,0.6,0.8],"actions":[2,3],"hitbox":[1.6,0.5,1.4],"color":"e7d6ab"}
+  ]
+}
